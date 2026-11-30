@@ -30,10 +30,14 @@ img {
 }
 
 img,
-video,
-iframe {
+video {
   max-width: 100%;
   height: auto;
+  display: block;
+}
+
+iframe {
+  max-width: 100%;
   display: block;
 }
 
