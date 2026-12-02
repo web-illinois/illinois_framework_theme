@@ -2,8 +2,16 @@
 {% set card_attributes = card_attributes.setAttribute('clickable', 'true') %}
 {# bb_background is populated in a preprocess hook in the theme #}
 {# It is the value of the field_bb_background in the parent paragraph #}
-{% if bb_background == 'illiniblue' %}
+{% if bb_background == 'blue' or bb_background == 'illiniblue' %}
   {% set card_attributes = card_attributes.setAttribute('theme', 'blue') %}
+{% elseif bb_background == 'orange' or bb_background == 'illiniorange' %}
+  {% set card_attributes = card_attributes.setAttribute('theme', 'orange') %}
+{% elseif bb_background == 'blue-gradient' or bb_background == 'bluegradient' %}
+  {% set card_attributes = card_attributes.setAttribute('theme', 'blue-gradient') %}
+{% elseif bb_background == 'orange-gradient' or bb_background == 'orangegradient' %}
+  {% set card_attributes = card_attributes.setAttribute('theme', 'orange-gradient') %}
+{% elseif bb_background == 'gray' %}
+  {% set card_attributes = card_attributes.setAttribute('theme', 'gray') %}
 {% endif %}
 
 {% block content %}
