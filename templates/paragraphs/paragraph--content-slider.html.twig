@@ -60,7 +60,7 @@
   <div {{ attributes.setAttribute('id', 'paragraph--' ~ paragraph.id() ) }} {{ attributes.addClass(classes) }}>
     {% block content %}
       <ilw-content width="auto">
-        {% if content.field_content_slider_title %}
+        {% if content.field_content_slider_title['#items'] %}
           <h2 class="field--name-field-content-slider-title__title title">{{ content.field_content_slider_title }}</h2>
         {% endif %}
         {% if content.field_content_slider_subtitle['#items'] %}
