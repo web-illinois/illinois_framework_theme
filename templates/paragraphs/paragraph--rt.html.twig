@@ -93,7 +93,7 @@
             {% set body = content.field_rt_column[loop.index0]['#paragraph'].field_rt_content_body.value|render %}
             {% set body_format= content.field_rt_column[loop.index0]['#paragraph'].field_rt_content_body.format %}
             <div>
-              <ilw-content theme="{{ theme }}">
+              <ilw-content transparent="true">
                 {% if content.field_rt_title['#items'] and title %}
                   <h3>{{ title }}</h3>
                 {% elseif title %}
