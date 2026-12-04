@@ -52,6 +52,10 @@ The WIGG Drupal group is welcoming contributions from anyone on campus. Please s
 - display title - toggle off
 - under html and style options change to: menu__side_bar_first
 
+# Configuring footer contact information
+In the theme settings under Footer > Address, enter an optional fax number. It
+appears in the footer beneath the phone number when provided.
+
 # Adding a new component
 ## In illinois_framework_theme
 - Implement a new template file (twig) to reference the component to be added
@@ -68,4 +72,3 @@ The WIGG Drupal group is welcoming contributions from anyone on campus. Please s
 
 ## Twig Templating with Twig Tweak
 If you are looking to modify the twig templates there are some shortcuts provided by the [Twig Tweak Module](https://www.drupal.org/project/twig_tweak).  See the [cheat sheet](https://www.drupal.org/docs/contributed-modules/twig-tweak/cheat-sheet).
-

@@ -52,6 +52,9 @@
   {% if if_footer['if_footer_address']['if_footer_address_tel'] %}
     <p><a href="tel:{{ if_footer['if_footer_address']['if_footer_address_tel'] }}">{{ if_footer['if_footer_address']['if_footer_address_tel'] }}</a></p>
   {% endif %}
+  {% if if_footer['if_footer_address']['if_footer_address_fax'] %}
+    <p>{{ 'Fax:'|t }} <a href="tel:{{ if_footer['if_footer_address']['if_footer_address_fax'] }}">{{ if_footer['if_footer_address']['if_footer_address_fax'] }}</a></p>
+  {% endif %}
   {% if if_footer['if_footer_address']['if_footer_address_email'] %}
     <p>Email: <a href="mailto:{{ if_footer['if_footer_address']['if_footer_address_email'] }}">{{ if_footer['if_footer_address']['if_footer_address_email'] }}</a></p>
   {% endif %}
@@ -80,10 +83,12 @@
 
 {# This variable footermenus helps with initial render (render once), shortens the section for the menu footers and
   enables checking if content is present. #}
-{% set footermenus = [ drupal_entity('block', 'footermenufirst')|render,
-                        drupal_entity('block', 'footermenusecond')|render,
-                        drupal_entity('block', 'footermenuthird')|render,
-                        drupal_entity('block', 'footermenufourth')|render ]
+{% set footermenus = [
+  elements.footermenufirst is defined ? drupal_entity('block', 'footermenufirst')|render : '',
+  elements.footermenusecond is defined ? drupal_entity('block', 'footermenusecond')|render : '',
+  elements.footermenuthird is defined ? drupal_entity('block', 'footermenuthird')|render : '',
+  elements.footermenufourth is defined ? drupal_entity('block', 'footermenufourth')|render : ''
+]
 %}
 {# if any footermenu rendered, show the container #}
 {% if footermenus[0] is not empty or footermenus[1] is not empty or

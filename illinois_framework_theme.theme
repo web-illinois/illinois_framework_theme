@@ -170,6 +170,7 @@ function illinois_framework_theme_preprocess(array &$variables) {
   $variables['if_footer']['if_footer_address']['if_footer_address_state'] = \Drupal::service(ThemeSettingsProvider::class)->getSetting('if_footer_address_state');
   $variables['if_footer']['if_footer_address']['if_footer_address_zip'] = \Drupal::service(ThemeSettingsProvider::class)->getSetting('if_footer_address_zip');
   $variables['if_footer']['if_footer_address']['if_footer_address_tel'] = \Drupal::service(ThemeSettingsProvider::class)->getSetting('if_footer_address_tel');
+  $variables['if_footer']['if_footer_address']['if_footer_address_fax'] = \Drupal::service(ThemeSettingsProvider::class)->getSetting('if_footer_address_fax');
   $variables['if_footer']['if_footer_address']['if_footer_address_email'] = \Drupal::service(ThemeSettingsProvider::class)->getSetting('if_footer_address_email');
 
   // Set the social media links into a variable so we can use array_filter to exclude empty items
@@ -327,6 +328,15 @@ function illinois_framework_theme_form_user_login_form_alter(&$form, FormStateIn
  *
  */
 function illinois_framework_theme_preprocess_page(array &$variables): void {
+  // The footer also contains site information that is not provided by blocks.
+  // Render its region template even when no blocks are placed or visible.
+  if (empty($variables['page']['footer'])) {
+    $variables['page']['footer'] = [
+      '#theme' => 'region',
+      '#region' => 'footer',
+    ];
+  }
+
   //adds a class to 404 page to control margins
   if (\Drupal::routeMatch()->getRouteName() === 'system.404') {
     $variables['attributes']['class'][] = 'is-404';
