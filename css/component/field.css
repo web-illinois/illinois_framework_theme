@@ -1,12 +1,10 @@
 .field--name-field-tags {
-  padding-bottom: 75px;
+  padding: 25px 0 75px 0;
   font-style: oblique;
   font-weight: 600;
   color: var(--il-blue);
-
-  ul.ilw-buttons {
-    justify-content: left;
-  }
+  display: flex;
+  gap: 1rem;
 
   .field__label{
     &:after{
@@ -18,9 +16,7 @@
     display: flex;
     gap: 1rem;
   }
-
 }
-
 .field__label {
   font-weight: bold;
 }

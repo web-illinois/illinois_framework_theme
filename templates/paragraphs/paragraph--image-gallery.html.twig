@@ -38,7 +38,10 @@
  * @ingroup themeable
  */
 #}
-{% set theme = content.field_image_gallery_background['#items'].value %}
+{% set background = content.field_image_gallery_background[0]['#markup'] %}
+{% if background == 'Gray' %}
+  {% set theme = 'gray' %}
+{% endif %}
 
 {%
   set classes = [
@@ -66,11 +69,9 @@
             <div class="field--name-field-image-gallery__body body">{{ content.field_image_gallery_body }}</div>
           {% endif %}
         </div>
-        <ilw-image-gallery theme="{{ theme }}">
-          <ilw-grid width="page" gap="25px" padding="0">
-              {{ content.field_image_gallery_img }}
-          </ilw-grid>
-        </ilw-image-gallery>
+        <ilw-grid width="page" theme="{{ theme }}">
+            {{ content.field_image_gallery_img }}
+        </ilw-grid>
       </div>
       </ilw-content>
     {% endblock %}
