@@ -202,9 +202,10 @@ div.field--type-text-with-summary > figure:first-child {
   }
 }
 
-/*Styles for media with Media captions*/
-.field--name-field-if-media-image-caption{
-  .field__item{
+/* Text style for media with captions and credits */
+.field--name-field-if-media-image-caption,
+.field--name-field-if-media-image-credit {
+  .field__item {
     box-sizing: border-box;
     font-size: .7777777778em;
     font-weight: 400;
@@ -212,13 +213,7 @@ div.field--type-text-with-summary > figure:first-child {
   }
 }
 
-/*Styles for media with Media credits*/
-.field--name-field-if-media-image-credit{
-  .field__item{
-    box-sizing: border-box;
-    font-size: .7777777778em;
-    font-weight: 400;
-    line-height: 1.6428571429em;
-    font-style: italic;
-  }
+/* Add italic style for media credits */
+.field--name-field-if-media-image-credit .field__item {
+  font-style: italic;
 }
