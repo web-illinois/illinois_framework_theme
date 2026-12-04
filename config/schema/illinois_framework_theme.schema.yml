@@ -124,6 +124,9 @@ illinois_framework_theme.settings:
     if_footer_address_tel:
       type: string
       label: 'Phone number'
+    if_footer_address_fax:
+      type: string
+      label: 'Fax number'
     # Parent colleges / affiliated organizations.
     if_footer_college_text_1:
       type: string

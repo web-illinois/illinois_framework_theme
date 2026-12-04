@@ -286,6 +286,11 @@ function illinois_framework_theme_form_system_theme_settings_alter(&$form, FormS
     '#default_value' => \Drupal::service(ThemeSettingsProvider::class)->getSetting('if_footer_address_tel'),
     '#title' => t('Phone Number'),
   );
+  $form['if_footer']['if_footer_address']['if_footer_address_fax'] = [
+    '#type' => 'tel',
+    '#default_value' => \Drupal::service(ThemeSettingsProvider::class)->getSetting('if_footer_address_fax'),
+    '#title' => t('Fax Number'),
+  ];
   // End of Address Block
   // Start of Parent College Block
   $form['if_footer_colleges'] = array(
