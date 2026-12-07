@@ -179,15 +179,6 @@ article.news {
       font-size: 1.25rem;
       font-weight: 400;
       line-height: 1.75rem;
-
-      a {
-        text-decoration: none;
-
-        &:hover,
-        &:focus {
-          text-decoration: underline;
-        }
-      }
     }
   }
 
