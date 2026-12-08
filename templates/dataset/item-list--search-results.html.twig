@@ -36,17 +36,6 @@
       {%- endfor -%}
     </{{ list_type }}>
   {%- else -%}
-    <div class="search-no-results">
-      <h2>We couldn't find what you're looking for.</h2>
-
-      <p>Try adjusting your search using some of these suggestions:</p>
-
-      <ul>
-        <li>Check your spelling.</li>
-        <li>Try using fewer or different keywords.</li>
-        <li>Try searching for a more general term.</li>
-      </ul>
-    </div>
+    {{- empty -}}
   {%- endif -%}
 {%- endif %}
-
