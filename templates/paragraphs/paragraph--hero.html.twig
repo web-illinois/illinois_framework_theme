@@ -82,7 +82,7 @@
   {# Paragraph ID used for anchor linking #}
   <div {{ attributes.setAttribute('id', 'paragraph--' ~ paragraph.id() ) }} {{ attributes.addClass(classes) }}>
     {% block content %}
-      <ilw-hero theme="{{ content.field_hero_background['#items'].0.value }}" align="{{ alignment }}" shade="{{ content.field_shade.0['#markup'] }}" font="{{ content.field_font.0['#markup'] }}">
+      <ilw-hero theme="{{ content.field_hero_background['#items'].0.value }}" align="{{ alignment }}"{% if content.field_shade['#items'].0.value is not empty %} shade="{{ content.field_shade['#items'].0.value }}"{% endif %}{% if content.field_font['#items'].0.value is not empty %} font="{{ content.field_font['#items'].0.value }}"{% endif %}>
         {% if content.field_hero_image['#items'] is not empty %}
           <img src="{{ content.field_hero_image.0['#markup'] }}" alt="{{ content.field_hero_image['#items'].0.alt }}" slot="background">
         {% endif %}
