@@ -9,9 +9,6 @@
  * Sighted users see a colored box. See https://www.w3.org/TR/WCAG-TECHS/H69.html
  * for info.
  *
- * Add an ARIA label to the contentinfo area so that assistive technology
- * user agents will better describe this landmark.
- *
  * Available variables:
  * - message_list: List of messages to be displayed, grouped by type.
  * - status_headings: List of all status types.
@@ -26,32 +23,27 @@
         'messages',
         'messages--' ~ type,
       ] %}
+      {# Errors and warnings use assertive alerts; routine updates use polite statuses. #}
+      {% set role = type in ['error', 'warning'] ? 'alert' : 'status' %}
 
       <div
-        role="contentinfo"
+        role="{{ role }}"
         aria-label="{{ status_headings[type] }}"
         class="{{ classes|join(' ') }}"
       >
-        {% if type == 'error' %}
-        <div role="alert">
-          {% endif %}
+        {% if status_headings[type] %}
+          {# Identify the message type to screen readers without repeating it visually. #}
+          <h2 class="visually-hidden">{{ status_headings[type] }}</h2>
+        {% endif %}
 
-          {% if status_headings[type] %}
-            <h2 class="visually-hidden">{{ status_headings[type] }}</h2>
-          {% endif %}
-
-          {% if messages|length > 1 %}
-            <ul>
-              {% for message in messages %}
-                <li>{{ message }}</li>
-              {% endfor %}
-            </ul>
-          {% else %}
-            {{ messages|first }}
-          {% endif %}
-
-          {% if type == 'error' %}
-        </div>
+        {% if messages|length > 1 %}
+          <ul>
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          {{ messages|first }}
         {% endif %}
       </div>
     {% endfor %}
